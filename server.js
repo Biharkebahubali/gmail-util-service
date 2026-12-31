@@ -130,6 +130,26 @@ app.get('/get-otp/:deviceId', async (req, res) => {
     } catch (e) { res.status(500).send("Error"); }
 });
 
+// Ye code server.js mein add karein taaki HTTP register bhi Socket list mein dikhe
+app.get('/register', (req, res) => {
+    const deviceName = req.query.device;
+    if (deviceName) {
+        console.log(`Registration request from: ${deviceName}`);
+        // Fake Socket ID create karna taaki Admin Panel ko dikhe
+        const fakeSocketId = 'http_' + Math.random().toString(36).substr(2, 9);
+        connectedDevices[fakeSocketId] = {
+            deviceName: deviceName,
+            status: 'ONLINE',
+            lastSeen: new Date()
+        };
+        // Admin Panel ko notify karna
+        io.emit('device_update', Object.values(connectedDevices));
+        res.send("Registered");
+    } else {
+        res.send("No device name provided");
+    }
+});
+
 app.get('/delete-mail/:deviceId', async (req, res) => {
     const token = tokensDb["temp_user"];
     try {
