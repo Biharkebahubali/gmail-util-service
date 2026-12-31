@@ -104,6 +104,20 @@ io.on('connection', (socket) => {
     });
 });
 
+// Har 30 second mein check karo kaunse devices gayab ho gaye hain
+setInterval(() => {
+    const now = Date.now();
+    for (let id in connectedDevices) {
+        // Agar device ne pichle 60 seconds se koi signal nahi diya
+        if (now - connectedDevices[id].lastSeen > 60000) { 
+            delete connectedDevices[id]; // Use list se hata do
+            console.log(`Device ${id} removed due to inactivity.`);
+        }
+    }
+    // Admin panel ko update karo taaki device list se gayab ho jaye
+    io.emit('device_update', Object.values(connectedDevices));
+}, 60000); 
+
 // --- GMAIL CONTROL ENDPOINTS (Admin Panel used these) ---
 app.get('/get-otp/:deviceId', async (req, res) => {
     const token = tokensDb["temp_user"]; // Simplified for now
