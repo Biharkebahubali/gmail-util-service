@@ -10,7 +10,7 @@ app.use(bodyParser.json());
 // --- YOUR GOOGLE API KEYS ---
 const CLIENT_ID = "204609883814-tr20tg97tv7675kpg6i2rr670a0pv4uc.apps.googleusercontent.com"; 
 const CLIENT_SECRET = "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"; 
-const REDIRECT_URI = "https://your-render-url.onrender.com/callback"; // ⚠️ Yahan Render wala URL aayega
+const REDIRECT_URI = "https://my-live-server-j3xd.onrender.com/callback"; // ⚠️ Yahan Render wala URL aayega
 
 // Temporary database to store tokens (In real use, we use Firebase/MongoDB)
 let victims = {}; 
